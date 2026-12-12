@@ -26,10 +26,10 @@ output "helm_values" {
   description = "Values do chart para este ambiente: vira o secret HELM_VALUES_AWS do scyther-chart."
   sensitive   = true
   value = yamlencode({
-    global = {
-      imageRegistry = "${data.aws_caller_identity.current.account_id}.dkr.ecr.${var.region}.amazonaws.com"
-      webBaseUrl    = local.web_url
+    images = {
+      registry = "${data.aws_caller_identity.current.account_id}.dkr.ecr.${var.region}.amazonaws.com"
     }
+    global  = { webBaseUrl = local.web_url }
     secrets = { existingSecret = kubernetes_secret_v1.scyther.metadata[0].name }
     s3 = {
       bucket = aws_s3_bucket.videos.bucket
