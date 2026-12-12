@@ -23,9 +23,8 @@ resource "aws_vpc_security_group_ingress_rule" "db_from_cluster" {
   ip_protocol                  = "tcp"
 }
 
-# Academy: sem snapshot final, sem proteção contra exclusão e backup mínimo, para o destroy
-# no fim da sessão não deixar custo para trás. IAM auth e Performance Insights ficam de fora
-# porque a API usa usuário e senha e o Academy limita os recursos de monitoramento.
+# Sem snapshot final nem proteção contra exclusão: o destroy no fim da sessão do Academy não pode
+# deixar custo para trás. A API autentica por senha, então IAM auth não se aplica.
 #trivy:ignore:AVD-AWS-0176
 #trivy:ignore:AVD-AWS-0133
 #trivy:ignore:AVD-AWS-0177

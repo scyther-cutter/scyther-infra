@@ -26,9 +26,8 @@ variable "cluster_autoscaler_image_tag" {
 }
 
 variable "api_allowed_cidrs" {
-  description = "Quem alcança o endpoint público da API do Kubernetes (CI e máquinas da equipe)."
-  type        = list(string)
-  default     = ["0.0.0.0/0"]
+  type    = list(string)
+  default = ["0.0.0.0/0"]
 }
 
 variable "vpc_cidr" {

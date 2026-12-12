@@ -41,8 +41,7 @@ resource "random_id" "rabbitmq_salt" {
   byte_length = 4
 }
 
-# O RabbitMQ importa as definitions com o hash (ver scripts/rabbitmq-password-hash.py no chart);
-# o Terraform não tem função para concatenar bytes antes do SHA-256.
+# O Terraform não tem função para concatenar bytes antes do SHA-256.
 data "external" "rabbitmq_hash" {
   program = ["python3", "${path.module}/scripts/rabbitmq-hash.py"]
   query = {
