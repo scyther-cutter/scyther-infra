@@ -2,10 +2,16 @@ NAMESPACE ?= scyther
 RELEASE ?= scyther
 CHART_REPO ?= scyther-cutter/scyther-chart
 
-.PHONY: state init fmt validate lint plan apply values chart-secret kubeconfig destroy
+.PHONY: state init fmt validate lint plan apply values chart-secret kubeconfig destroy github-setup github-secrets
 
 state:
 	scripts/state-bucket.sh
+
+github-setup:
+	scripts/github-setup.sh
+
+github-secrets:
+	scripts/github-secrets.sh
 
 init:
 	terraform init -backend-config=backend.hcl
