@@ -26,7 +26,7 @@ moldada pelo Academy) e §5.10, §5.11 e §5.14 do design.
 - **Sem IAM próprio.** Não dá para criar roles nem o provedor OIDC, então não há IRSA. O EBS CSI,
   o Cluster Autoscaler e os pods (para o S3) usam a `LabRole` pelo perfil da instância. Por isso o
   hop limit do IMDS é 2. Consequência aceita: qualquer pod tem as permissões da `LabRole`
-  ([modelo de ameaças](https://github.com/scyther-cutter/scyther-docs/blob/main/docs/seguranca/modelo-de-ameacas.md)).
+  ([modelo de ameaças](https://github.com/scyther-cutter/scyther-docs/blob/main/docs/security/threat-model.md)).
 - **Sem NAT gateway.** Os nós ficam em subnet pública com IP público, para baixar imagens sem o
   custo contínuo do NAT. A entrada nos nós continua fechada pelo security group do cluster.
 - **Cluster Autoscaler opcional.** Se a `LabRole` não puder alterar o Auto Scaling Group, use
@@ -83,7 +83,7 @@ ENIs da VPC e os volumes EBS continuam cobrando.
 
 O state fica no S3, então nada se perde quando a sessão acaba. Na sessão seguinte, atualize as
 credenciais (local e nos secrets do GitHub) e rode `make kubeconfig`. Procedimento completo no
-[runbook](https://github.com/scyther-cutter/scyther-docs/blob/main/docs/runbooks/sessao-academy.md).
+[runbook](https://github.com/scyther-cutter/scyther-docs/blob/main/docs/runbooks/academy-session.md).
 
 ## CI
 
