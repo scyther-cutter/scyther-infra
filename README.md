@@ -41,10 +41,25 @@ moldada pelo Academy) e §5.10, §5.11 e §5.14 do design.
 Terraform ≥ 1.10, AWS CLI v2, `kubectl`, `helm`, `python3` e as credenciais da sessão do Learner
 Lab ("AWS Details") em `~/.aws/credentials`.
 
+## GitHub
+
+Uma vez, com os repositórios públicos e admin em todos eles:
+
+```sh
+make github-setup   # environment academy no chart e no infra; main protegida com PR e os checks do CI
+```
+
+A cada sessão do Learner Lab, depois de atualizar `~/.aws/credentials`:
+
+```sh
+make github-secrets # credenciais da sessão em cada repositório e TF_STATE_BUCKET no infra
+```
+
 ## Subir
 
 ```sh
 make state        # cria o bucket do state (scyther-tfstate-<conta>) e escreve backend.hcl
+make github-secrets
 make init
 make plan
 make apply        # ~20 min: EKS e RDS são os mais lentos
