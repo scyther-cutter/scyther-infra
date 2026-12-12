@@ -92,4 +92,4 @@ credenciais (local e nos secrets do GitHub) e rode `make kubeconfig`. Procedimen
   o motivo.
 - **PR:** `terraform plan`, se houver os secrets `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY` e
   `AWS_SESSION_TOKEN` e a variável `TF_STATE_BUCKET`. Sem eles, o plan é pulado com um aviso.
-- **Workflow manual "Aplicar":** `apply` ou `destroy` no environment `academy`.
+- **Workflow manual "Apply":** `apply` ou `destroy` no environment `academy`.

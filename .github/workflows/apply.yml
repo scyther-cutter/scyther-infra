@@ -1,11 +1,11 @@
-name: Aplicar
+name: Apply
 
 # Manual (ADR 0013): a sessão do Academy expira e o apply precisa de alguém olhando.
 on:
   workflow_dispatch:
     inputs:
-      acao:
-        description: apply ou destroy
+      action:
+        description: apply or destroy
         type: choice
         options: [apply, destroy]
         default: apply
@@ -48,13 +48,13 @@ jobs:
             -backend-config="region=$AWS_REGION" \
             -backend-config="use_lockfile=true"
 
-      - if: inputs.acao == 'apply'
+      - if: inputs.action == 'apply'
         name: terraform apply
         env:
           AWS_REGION: ${{ vars.AWS_REGION || 'us-east-1' }}
         run: terraform apply -input=false -auto-approve -var="region=$AWS_REGION"
 
-      - if: inputs.acao == 'destroy'
+      - if: inputs.action == 'destroy'
         name: terraform destroy
         env:
           AWS_REGION: ${{ vars.AWS_REGION || 'us-east-1' }}
