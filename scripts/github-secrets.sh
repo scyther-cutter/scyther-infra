@@ -18,6 +18,8 @@ done
 
 if [ -f backend.hcl ]; then
   bucket=$(sed -n 's/^bucket *= *"\(.*\)"/\1/p' backend.hcl)
-  gh variable set TF_STATE_BUCKET -R "$org/scyther-infra" --body "$bucket"
+  # gh api instead of "gh variable set": older gh releases do not ship the variable command.
+  gh api -X PATCH "repos/$org/scyther-infra/actions/variables/TF_STATE_BUCKET" -f name=TF_STATE_BUCKET -f value="$bucket" >/dev/null 2>&1 \
+    || gh api -X POST "repos/$org/scyther-infra/actions/variables" -f name=TF_STATE_BUCKET -f value="$bucket" >/dev/null
   echo "scyther-infra: TF_STATE_BUCKET=$bucket"
 fi
