@@ -19,8 +19,8 @@ resource "helm_release" "keda" {
   depends_on = [aws_eks_addon.coredns]
 }
 
-# Traefik em vez do ingress-nginx, aposentado em março de 2026. Não bufferiza respostas, então o
-# SSE da API passa sem anotação. NLB porque o CLB derruba conexões ociosas em 60 s.
+# Traefik instead of ingress-nginx, retired in March 2026. It does not buffer responses, so the
+# API SSE passes without annotations. NLB because the CLB drops idle connections after 60 s.
 resource "helm_release" "traefik" {
   name             = "traefik"
   repository       = "https://traefik.github.io/charts"
@@ -81,7 +81,7 @@ resource "helm_release" "cluster_autoscaler" {
     image         = { tag = var.cluster_autoscaler_image_tag }
     extraArgs = {
       balance-similar-node-groups = true
-      # O worker usa emptyDir; sem isto nenhum nó com worker seria removido.
+      # The worker uses emptyDir; without this no node running a worker would ever be removed.
       skip-nodes-with-local-storage = false
     }
   })]

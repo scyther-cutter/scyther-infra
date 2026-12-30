@@ -7,9 +7,9 @@ resource "aws_cloudwatch_log_group" "eks" {
   retention_in_days = 3
 }
 
-# Endpoint público porque o CI (runners do GitHub) e a equipe não têm VPN para a VPC.
-# Os Secrets já têm envelope encryption padrão do EKS; uma chave KMS própria não acrescenta
-# proteção que justifique o custo e o risco de o Academy recusar a criação.
+# Public endpoint because the CI (GitHub runners) and the team have no VPN into the VPC.
+# Secrets already get EKS default envelope encryption; a dedicated KMS key adds no protection
+# worth its cost and the risk of the Academy refusing to create it.
 #trivy:ignore:AVD-AWS-0040
 #trivy:ignore:AVD-AWS-0041
 #trivy:ignore:AVD-AWS-0039
@@ -62,7 +62,7 @@ resource "aws_eks_addon" "coredns" {
   depends_on = [aws_eks_node_group.default]
 }
 
-# Sem IRSA (o Academy não deixa criar o provedor OIDC no IAM): o driver usa a LabRole dos nós.
+# No IRSA (the Academy does not allow creating the IAM OIDC provider): the driver uses the node LabRole.
 resource "aws_eks_addon" "ebs_csi" {
   cluster_name                = aws_eks_cluster.this.name
   addon_name                  = "aws-ebs-csi-driver"

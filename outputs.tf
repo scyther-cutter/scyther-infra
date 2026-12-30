@@ -23,7 +23,7 @@ output "web_url" {
 }
 
 output "helm_values" {
-  description = "Values do chart para este ambiente: vira o secret HELM_VALUES_AWS do scyther-chart."
+  description = "Chart values for this environment: becomes the HELM_VALUES_AWS secret of scyther-chart."
   sensitive   = true
   value = yamlencode({
     images = {

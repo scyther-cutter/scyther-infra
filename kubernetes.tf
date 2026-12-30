@@ -36,12 +36,12 @@ resource "random_password" "rabbitmq" {
   special = false
 }
 
-# Sal fixo no state: com um sal novo a cada execução o hash mudaria em todo plan.
+# Salt fixed in the state: with a new salt on every run the hash would change on every plan.
 resource "random_id" "rabbitmq_salt" {
   byte_length = 4
 }
 
-# O Terraform não tem função para concatenar bytes antes do SHA-256.
+# Terraform has no function to concatenate bytes before the SHA-256.
 data "external" "rabbitmq_hash" {
   program = ["python3", "${path.module}/scripts/rabbitmq-hash.py"]
   query = {
@@ -52,7 +52,7 @@ data "external" "rabbitmq_hash" {
 
 locals {
   secret_name = "${var.release_name}-secrets"
-  # FQDN: o operador do KEDA lê a AMQP_URL de outro namespace.
+  # FQDN: the KEDA operator reads AMQP_URL from another namespace.
   amqp_url     = "amqp://scyther:${random_password.rabbitmq.result}@${var.release_name}-rabbitmq.${var.namespace}.svc:5672"
   database_url = "postgres://scyther:${random_password.db.result}@${aws_db_instance.this.address}:5432/scyther?sslmode=require"
 }

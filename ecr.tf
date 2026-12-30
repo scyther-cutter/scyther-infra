@@ -1,4 +1,4 @@
-# Mutável porque o CI publica a tag do commit e também `latest`, que o deploy usa por padrão.
+# Mutable because the CI publishes the commit tag and also `latest`, which the deploy uses by default.
 #trivy:ignore:AVD-AWS-0031
 resource "aws_ecr_repository" "this" {
   for_each = toset(var.ecr_repositories)
@@ -19,7 +19,7 @@ resource "aws_ecr_lifecycle_policy" "this" {
   policy = jsonencode({
     rules = [{
       rulePriority = 1
-      description  = "Mantém as 30 imagens mais recentes"
+      description  = "Keeps the 30 most recent images"
       selection = {
         tagStatus   = "any"
         countType   = "imageCountMoreThan"

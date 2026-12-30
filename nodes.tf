@@ -1,7 +1,7 @@
 resource "aws_launch_template" "nodes" {
   name_prefix = "${var.cluster_name}-nodes-"
 
-  # Hop limit 2: os pods chegam ao IMDS e usam a LabRole para o S3, já que não há IRSA.
+  # Hop limit 2: pods reach IMDS and use the LabRole for S3, since there is no IRSA.
   metadata_options {
     http_endpoint               = "enabled"
     http_tokens                 = "required"
@@ -49,7 +49,7 @@ resource "aws_eks_node_group" "default" {
     version = aws_launch_template.nodes.latest_version
   }
 
-  # O Cluster Autoscaler muda o desired_size; o Terraform não deve desfazer.
+  # The Cluster Autoscaler changes desired_size; Terraform must not undo it.
   lifecycle {
     ignore_changes = [scaling_config[0].desired_size]
   }

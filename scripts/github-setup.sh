@@ -16,7 +16,7 @@ protect() {
   "allow_deletions": false
 }
 JSON
-  echo "$repo: main protegida ($*)"
+  echo "$repo: main protected ($*)"
 }
 
 for repo in scyther-chart scyther-infra; do

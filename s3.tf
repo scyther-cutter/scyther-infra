@@ -1,7 +1,7 @@
 data "aws_caller_identity" "current" {}
 
-# Versionamento e log de acesso desligados: os objetos expiram em 7 dias por desenho (ADR 0009)
-# e não há o que recuperar de uma versão antiga.
+# Versioning and access logging off: objects expire in 7 days by design (ADR 0009)
+# and there is nothing to recover from an old version.
 #trivy:ignore:AVD-AWS-0090
 #trivy:ignore:AVD-AWS-0089
 resource "aws_s3_bucket" "videos" {
@@ -26,7 +26,7 @@ resource "aws_s3_bucket_ownership_controls" "videos" {
   }
 }
 
-# SSE-S3 basta: uma chave KMS própria só traria custo para objetos que expiram em 7 dias.
+# SSE-S3 is enough: a dedicated KMS key would only add cost for objects that expire in 7 days.
 #trivy:ignore:AVD-AWS-0132
 resource "aws_s3_bucket_server_side_encryption_configuration" "videos" {
   bucket = aws_s3_bucket.videos.id
@@ -95,7 +95,7 @@ locals {
   web_origins = length(var.web_origins) > 0 ? var.web_origins : [local.web_url]
 }
 
-# ETag exposto: o front lê o ETag de cada parte para confirmar o multipart.
+# ETag exposed: the web app reads each part's ETag to complete the multipart upload.
 resource "aws_s3_bucket_cors_configuration" "videos" {
   bucket = aws_s3_bucket.videos.id
 
