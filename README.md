@@ -33,6 +33,8 @@ moldada pelo Academy) e §5.10, §5.11 e §5.14 do design.
   `enable_cluster_autoscaler = false`; o pool fica fixo (plano B da ADR 0013).
 - **Sem domínio nem certificado.** O front e a API respondem em HTTP no endereço do NLB, que também
   vira `webBaseUrl` e a origem do CORS.
+  O cookie de sessão da API sai sem `Secure` (`api.cookieSecure`), porque o navegador o descartaria em HTTP.
+  O valor segue o esquema de `web_url`.
 - **Cotas não medidas.** Tipo de instância e número de nós são palpites até alguém medir. Ver
   [`docs/infra/aws-academy.md`](https://github.com/scyther-cutter/scyther-docs/blob/main/docs/infra/aws-academy.md).
 

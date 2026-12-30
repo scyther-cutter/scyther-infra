@@ -35,6 +35,7 @@ output "helm_values" {
       bucket = aws_s3_bucket.videos.bucket
       region = var.region
     }
+    api     = { cookieSecure = startswith(local.web_url, "https://") }
     ingress = { className = "traefik" }
     rabbitmq = {
       password     = random_password.rabbitmq.result
