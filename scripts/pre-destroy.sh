@@ -9,7 +9,7 @@ helm uninstall "$release" -n "$namespace" --wait || true
 kubectl -n "$namespace" delete pvc --all --wait || true
 helm uninstall traefik -n traefik --wait || true
 
-echo "esperando o NLB do ingress ser removido..."
+echo "waiting for the ingress NLB to be removed..."
 for _ in $(seq 1 60); do
   arns=$(aws elbv2 describe-load-balancers --region "$region" --query 'LoadBalancers[].LoadBalancerArn' --output text)
   left=0
@@ -22,5 +22,5 @@ for _ in $(seq 1 60); do
   [ "$left" = 0 ] && echo "ok" && exit 0
   sleep 10
 done
-echo "o NLB ainda existe; remova pelo console antes do terraform destroy" >&2
+echo "the NLB still exists; remove it in the console before terraform destroy" >&2
 exit 1

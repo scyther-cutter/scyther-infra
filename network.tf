@@ -1,6 +1,6 @@
 data "aws_availability_zones" "available" {
   state = "available"
-  # O EKS não cria control plane nesta AZ de us-east-1.
+  # EKS does not create a control plane in this us-east-1 AZ.
   exclude_zone_ids = ["use1-az3"]
 }
 
@@ -22,8 +22,8 @@ resource "aws_internet_gateway" "this" {
   tags = { Name = var.cluster_name }
 }
 
-# Nós em subnet pública, sem NAT gateway: o NAT custaria crédito do Academy o tempo todo só para
-# os nós baixarem imagens. A entrada nos nós continua fechada pelo security group do cluster.
+# Nodes in public subnets, without a NAT gateway: NAT would burn Academy credit all the time just so
+# the nodes can pull images. Inbound traffic to the nodes stays closed by the cluster security group.
 #trivy:ignore:AVD-AWS-0164
 resource "aws_subnet" "public" {
   count = length(local.azs)

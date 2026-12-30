@@ -7,13 +7,13 @@ aws sts get-caller-identity >/dev/null
 
 for repo in $repos; do
   if ! gh api "repos/$org/$repo" >/dev/null 2>&1; then
-    echo "$repo: não existe, pulado"
+    echo "$repo: does not exist, skipped"
     continue
   fi
   for name in aws_access_key_id aws_secret_access_key aws_session_token; do
     aws configure get "$name" | gh secret set "$(echo "$name" | tr a-z A-Z)" -R "$org/$repo"
   done
-  echo "$repo: credenciais da sessão gravadas"
+  echo "$repo: session credentials written"
 done
 
 if [ -f backend.hcl ]; then

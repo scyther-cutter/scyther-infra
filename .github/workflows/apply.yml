@@ -1,6 +1,6 @@
 name: Apply
 
-# Manual (ADR 0013): a sessão do Academy expira e o apply precisa de alguém olhando.
+# Manual (ADR 0013): the Academy session expires and the apply needs someone watching.
 on:
   workflow_dispatch:
     inputs:

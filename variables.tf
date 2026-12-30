@@ -4,7 +4,7 @@ variable "region" {
 }
 
 variable "lab_role_name" {
-  description = "Role fixa do AWS Academy, usada pelo cluster, pelos nós e (via perfil da instância) pelos pods."
+  description = "Fixed AWS Academy role, used by the cluster, the nodes and (through the instance profile) the pods."
   type        = string
   default     = "LabRole"
 }
@@ -20,7 +20,7 @@ variable "kubernetes_version" {
 }
 
 variable "cluster_autoscaler_image_tag" {
-  description = "Mesma versão menor do Kubernetes do cluster."
+  description = "Same Kubernetes minor version as the cluster."
   type        = string
   default     = "v1.35.0"
 }
@@ -41,7 +41,7 @@ variable "node_instance_type" {
 }
 
 variable "node_disk_gb" {
-  description = "Disco de cada nó. O emptyDir do worker (até 6 Gi por pod) sai daqui."
+  description = "Disk of each node. The worker emptyDir (up to 6 Gi per pod) comes from here."
   type        = number
   default     = 50
 }
@@ -62,13 +62,13 @@ variable "node_max" {
 }
 
 variable "enable_cluster_autoscaler" {
-  description = "Desligue se o Academy não deixar a LabRole alterar o Auto Scaling Group (pool fixo, ADR 0013)."
+  description = "Turn off if the Academy does not let the LabRole change the Auto Scaling Group (fixed pool, ADR 0013)."
   type        = bool
   default     = true
 }
 
 variable "worker_max_replicas" {
-  description = "Teto do KEDA no values gerado. Com 1 vCPU de request por réplica, precisa caber nos nós."
+  description = "KEDA ceiling in the generated values. With 1 vCPU requested per replica, it must fit on the nodes."
   type        = number
   default     = 4
 }
@@ -84,7 +84,7 @@ variable "bucket_prefix" {
 }
 
 variable "web_origins" {
-  description = "Origens do CORS do bucket. Vazio = o endereço do load balancer do ingress."
+  description = "Bucket CORS origins. Empty = the ingress load balancer address."
   type        = list(string)
   default     = []
 }
@@ -105,7 +105,7 @@ variable "namespace" {
 }
 
 variable "release_name" {
-  description = "Nome do release do chart scyther. Os hosts internos (scyther-rabbitmq, scyther-redis) derivam dele."
+  description = "Release name of the scyther chart. The internal hosts (scyther-rabbitmq, scyther-redis) derive from it."
   type        = string
   default     = "scyther"
 }

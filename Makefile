@@ -39,13 +39,13 @@ kubeconfig:
 
 values:
 	terraform output -raw helm_values > values-aws.local.yaml
-	@echo "values-aws.local.yaml escrito (contém senhas: não versionar)"
+	@echo "values-aws.local.yaml written (it holds passwords: do not commit it)"
 
 chart-secret:
 	terraform output -raw helm_values | gh secret set HELM_VALUES_AWS -R $(CHART_REPO)
 
-# Volumes e o NLB nascem do cluster, fora do state: sem removê-los antes, o destroy esbarra nas
-# ENIs da VPC e os volumes EBS ficam cobrando.
+# The volumes and the NLB are created by the cluster, outside the state: without removing them first,
+# the destroy hits the VPC ENIs and the EBS volumes keep billing.
 destroy: kubeconfig
 	NAMESPACE=$(NAMESPACE) RELEASE=$(RELEASE) scripts/pre-destroy.sh
 	terraform destroy
